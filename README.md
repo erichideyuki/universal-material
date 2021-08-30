@@ -13,3 +13,5 @@ npm i @universal-material/angular
 @import "node_modules/@universal-material/core/scss/universal-material.scss";
 ```
 
+### Documentation
+https://universal-material.github.io/angular
