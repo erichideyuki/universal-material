@@ -69,6 +69,7 @@ export abstract class ButtonWrapper extends LitElement {
       <button
         id="button"
         class="button focus-ring"
+        title=${this.title || nothing}
         ?disabled=${this.disabled}
         aria-label=${this.getAriaLabel() || nothing}
         aria-labelledby="${this.getAriaLabel() ? nothing : 'text'}"
@@ -89,6 +90,7 @@ export abstract class ButtonWrapper extends LitElement {
       <a
         id="link"
         class="button"
+        title=${this.title || nothing}
         href=${this.disabled ? nothing : ifDefined(this.href)}
         aria-disabled=${this.disabled || nothing}
         aria-label=${this.getAriaLabel() || nothing}
@@ -107,17 +109,17 @@ export abstract class ButtonWrapper extends LitElement {
   protected abstract _renderContent(): HTMLTemplateResult;
 
   /**
-   * `aria-label` and `aria-expanded` on the host are forwarded to the inner button/link at render time, so changing
-   * them after the first render must request an update.
+   * `aria-label`, `aria-expanded` and `title` on the host are forwarded to the inner button/link at render time, so
+   * changing them after the first render must request an update.
    */
   static override get observedAttributes(): string[] {
-    return [...super.observedAttributes, 'aria-label', 'aria-expanded'];
+    return [...super.observedAttributes, 'aria-label', 'aria-expanded', 'title'];
   }
 
   override attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void {
     super.attributeChangedCallback(name, oldValue, newValue);
 
-    if (name === 'aria-label' || name === 'aria-expanded') {
+    if (name === 'aria-label' || name === 'aria-expanded' || name === 'title') {
       this.requestUpdate();
     }
   }

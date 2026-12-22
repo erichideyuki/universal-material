@@ -140,5 +140,6 @@ Standardizes spacing and alignment for a row of action buttons. Default alignmen
 
 ## Caveats
 
+- An icon-only `<u-icon-button>` or `<u-fab>` needs a name for screen readers. Use `title` when the tooltip already says it (`<u-icon-button title="Back">`), or `aria-label` when there is no tooltip or the name must differ from it; `aria-label` wins, and the `title` becomes the description.
 - For alignment to be visible the button-set must have available width. In a flex-row parent that's content-sized, set `width: 100%` or a fixed width on the button-set.
 - A button-set accepts any button-like child (`<u-button>`, `<u-icon-button>`, `<u-fab>`) and aligns them on the same baseline.

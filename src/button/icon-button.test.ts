@@ -114,3 +114,47 @@ suite('u-icon-button aria forwarding', () => {
     expect(innerButton(el).getAttribute('aria-label')).to.equal('More options');
   });
 });
+
+suite('u-icon-button title', () => {
+  const inner = (el: IconButton) => el.shadowRoot!.querySelector<HTMLElement>('.button')!;
+
+  teardown(() => {
+    document.querySelectorAll('u-icon-button').forEach((el) => el.remove());
+  });
+
+  test('is forwarded as title, so the browser can use it as the fallback name', async () => {
+    const el = await fixture<IconButton>(html`<u-icon-button title="Back">i</u-icon-button>`);
+    expect(inner(el).getAttribute('title')).to.equal('Back');
+    expect(inner(el).hasAttribute('aria-label')).to.be.false;
+  });
+
+  test('keeps a different aria-label, which takes precedence over the title', async () => {
+    const el = await fixture<IconButton>(
+      html`<u-icon-button title="Back" aria-label="Back to the list">i</u-icon-button>`
+    );
+    expect(inner(el).getAttribute('title')).to.equal('Back');
+    expect(inner(el).getAttribute('aria-label')).to.equal('Back to the list');
+  });
+
+  test('is forwarded to the inner link', async () => {
+    const el = await fixture<IconButton>(html`<u-icon-button href="/x" title="Edit">i</u-icon-button>`);
+    expect(inner(el).localName).to.equal('a');
+    expect(inner(el).getAttribute('title')).to.equal('Edit');
+  });
+
+  test('follows changes and removal after the first render', async () => {
+    const el = await fixture<IconButton>(html`<u-icon-button title="Play">i</u-icon-button>`);
+    el.title = 'Pause';
+    await el.updateComplete;
+    expect(inner(el).getAttribute('title')).to.equal('Pause');
+
+    el.removeAttribute('title');
+    await el.updateComplete;
+    expect(inner(el).hasAttribute('title')).to.be.false;
+  });
+
+  test('leaves the attribute out when the host has no title', async () => {
+    const el = await fixture<IconButton>(html`<u-icon-button>i</u-icon-button>`);
+    expect(inner(el).hasAttribute('title')).to.be.false;
+  });
+});
