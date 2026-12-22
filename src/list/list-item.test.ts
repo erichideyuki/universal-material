@@ -87,6 +87,104 @@ suite('u-list-item', () => {
     });
   });
 
+  suite('selectable interaction', () => {
+    const press = (target: HTMLElement, key: string, init: KeyboardEventInit = {}): KeyboardEvent => {
+      const event = new KeyboardEvent('keydown', { key, bubbles: true, composed: true, cancelable: true, ...init });
+      target.dispatchEvent(event);
+      return event;
+    };
+
+    const countClicks = (el: HTMLElement): () => number => {
+      let clicks = 0;
+      el.addEventListener('click', () => clicks++);
+      return () => clicks;
+    };
+
+    test('is focusable only while selectable', async () => {
+      const el = await fixture<ListItem>(html`<u-list-item>x</u-list-item>`);
+      expect(el.hasAttribute('tabindex')).to.be.false;
+
+      el.selectable = true;
+      await el.updateComplete;
+      expect(el.tabIndex).to.equal(0);
+
+      el.selectable = false;
+      await el.updateComplete;
+      expect(el.hasAttribute('tabindex')).to.be.false;
+    });
+
+    test('keeps the tabindex and role set by the author', async () => {
+      const el = await fixture<ListItem>(html`<u-list-item selectable role="link" tabindex="-1">x</u-list-item>`);
+      expect(el.getAttribute('tabindex')).to.equal('-1');
+      expect(el.getAttribute('role')).to.equal('link');
+
+      el.selectable = false;
+      await el.updateComplete;
+      expect(el.getAttribute('tabindex')).to.equal('-1');
+    });
+
+    test('is exposed as a button only while selectable', async () => {
+      const el = await fixture<ListItem>(html`<u-list-item selectable>x</u-list-item>`);
+      expect(el.getAttribute('role')).to.equal('button');
+      await expect(el).to.be.accessible();
+
+      el.selectable = false;
+      await el.updateComplete;
+      expect(el.hasAttribute('role')).to.be.false;
+    });
+
+    test('Enter and Space dispatch click', async () => {
+      const el = await fixture<ListItem>(html`<u-list-item selectable>x</u-list-item>`);
+      const clicks = countClicks(el);
+
+      expect(press(el, 'Enter').defaultPrevented).to.be.true;
+      expect(press(el, ' ').defaultPrevented).to.be.true;
+      expect(clicks()).to.equal(2);
+    });
+
+    test('a held key dispatches a single click', async () => {
+      const el = await fixture<ListItem>(html`<u-list-item selectable>x</u-list-item>`);
+      const clicks = countClicks(el);
+
+      press(el, 'Enter');
+      press(el, 'Enter', { repeat: true });
+      expect(clicks()).to.equal(1);
+    });
+
+    test('Space does not activate a link', async () => {
+      const el = await fixture<ListItem>(html`<u-list-item selectable role="link">x</u-list-item>`);
+      const clicks = countClicks(el);
+
+      expect(press(el, ' ').defaultPrevented).to.be.false;
+      press(el, 'Enter');
+      expect(clicks()).to.equal(1);
+    });
+
+    test('ignores keys from slotted controls and from non selectable items', async () => {
+      const el = await fixture<ListItem>(html`<u-list-item selectable>x<button slot="trailing-icon">y</button></u-list-item>`);
+      const clicks = countClicks(el);
+
+      press(el.querySelector('button')!, 'Enter');
+      el.selectable = false;
+      await el.updateComplete;
+      press(el, 'Enter');
+      expect(clicks()).to.equal(0);
+    });
+
+    test('leaves the interaction to an ancestor link, button or label', async () => {
+      const link = await fixture<HTMLElement>(html`<a href="#x"><u-list-item selectable>x</u-list-item></a>`);
+      const label = await fixture<HTMLElement>(html`<label><u-list-item selectable>x</u-list-item></label>`);
+
+      for (const parent of [link, label]) {
+        const el = parent.querySelector('u-list-item')!;
+        await el.updateComplete;
+        expect(el.hasAttribute('role')).to.be.false;
+        expect(el.hasAttribute('tabindex')).to.be.false;
+        expect(el.shadowRoot!.querySelector('u-ripple')).to.exist;
+      }
+    });
+  });
+
   suite('selected property', () => {
     test('defaults to false', async () => {
       const el = await fixture<ListItem>(html`<u-list-item>x</u-list-item>`);

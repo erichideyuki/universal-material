@@ -60,7 +60,7 @@ description: Render Material 3 lists — u-list + u-list-item, with leading icon
 
 ## Selectable rows
 
-`selectable` adds the ripple + hover **state layer** so the row reads as interactive:
+`selectable` makes the row a control: ripple + hover **state layer**, focus (`tabindex="0"`), the button role, and `click` on Enter and Space. Listen to `click` only; do not add key handlers:
 
 ```html
 <u-list>
@@ -76,6 +76,10 @@ description: Render Material 3 lists — u-list + u-list-item, with leading icon
   >
 </u-list>
 ```
+
+- The row navigates: set `role="link"` (Space no longer activates it).
+- The row has its own controls (checkbox, icon button): set `tabindex="-1"` and a `role` such as `group`, and give the main action a control of its own.
+- The row is inside an `<a>`, `<button>` or `<label>`: nothing to do, the ancestor is the control and the row only gets the ripple.
 
 For a persistent **active / selected** highlight (e.g. the open row in a list-detail or mail list), use the **`selected`** attribute/property — it paints the M3 selected container (`secondary-container` / `on-secondary-container`):
 

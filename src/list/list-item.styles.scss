@@ -34,6 +34,16 @@
   cursor: pointer;
 }
 
+// The ring is drawn inside the row: cards and scrollable lists clip what overflows.
+:host(:focus-visible) {
+  outline: 0;
+}
+
+:host(:focus-visible) .selectable {
+  outline: 3px solid var(--u-focus-ring-color, #{api.get-color-var(secondary)});
+  outline-offset: -3px;
+}
+
 // Selected (active) row: M3 selected container — `secondary-container` fill with
 // `on-secondary-container` text. Matches the active item in a list-detail/nav list.
 :host([selected]) .container {
