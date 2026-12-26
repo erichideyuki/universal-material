@@ -8,6 +8,7 @@ import moduleHtml from './examples/module.html';
 import ngModelHtml from './examples/ngmodel.html';
 import reactiveHtml from './examples/reactive.html';
 import reactiveTemplateHtml from './examples/reactive-template.html';
+import signalFormsHtml from './examples/signal-forms.html';
 
 @Component({
   selector: 'docs-angular',
@@ -23,4 +24,5 @@ export class AngularComponent {
   ngModelHtml = ngModelHtml;
   reactiveHtml = reactiveHtml;
   reactiveTemplateHtml = reactiveTemplateHtml;
+  signalFormsHtml = signalFormsHtml;
 }

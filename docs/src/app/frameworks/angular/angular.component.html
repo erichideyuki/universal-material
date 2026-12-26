@@ -4,8 +4,8 @@
 >
   Angular consumes the <code>&lt;u-*&gt;</code> elements through the
   <code>&#64;universal-material/angular</code> wrapper, which provides the <code>ControlValueAccessor</code>s that make
-  every form element work with <code>[(ngModel)]</code> and reactive forms. The raw elements also render in any Angular
-  template once you allow custom tags with <code>CUSTOM_ELEMENTS_SCHEMA</code>.
+  every form element work with <code>[(ngModel)]</code>, reactive forms and signal forms. The raw elements also render
+  in any Angular template once you allow custom tags with <code>CUSTOM_ELEMENTS_SCHEMA</code>.
 </docs-title>
 
 <docs-example
@@ -64,6 +64,19 @@
 >
   The template binds each <code>&lt;u-*&gt;</code> element with <code>formControlName</code> inside the
   <code>[formGroup]</code>.
+</docs-example>
+
+<docs-example
+  sectionTitle="Signal forms"
+  [renderExample]="false"
+  [html]="signalFormsHtml"
+  [language]="'typescript'"
+>
+  From Angular 21.1 on, bind each element to a field with <code>[formField]</code>. The value and the
+  <code>disabled</code> state follow the field; bind <code>invalid</code>, <code>required</code> and
+  <code>readOnly</code> yourself. <code>u-typeahead</code> and <code>u-chip-field</code> only count as touched after the
+  form is submitted, and the <code>min</code>/<code>max</code> of the datepickers only add an error to the field from
+  Angular 22 on.
 </docs-example>
 
 <docs-example

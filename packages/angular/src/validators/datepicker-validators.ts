@@ -19,6 +19,11 @@ const getIsoDate = (value: unknown): string | null => {
   return null;
 };
 
+/** Signal forms also write into `min`/`max`, with the type of the field, which can be a `Date`. */
+function toBound(value: unknown): string | null {
+  return typeof value === 'string' ? value : getIsoDate(value);
+}
+
 const getStartDate = (value: unknown): string | null => {
   if (typeof value === 'string' && ISO_DATE_RANGE.test(value)) {
     return value.split(' - ')[0];
@@ -57,14 +62,14 @@ const DATEPICKER_MIN_VALIDATOR: Provider = {
  */
 @Directive({
   selector:
-    'u-datepicker[min][formControlName],u-datepicker[min][formControl],u-datepicker[min][ngModel],' +
-    'u-range-datepicker[min][formControlName],u-range-datepicker[min][formControl],u-range-datepicker[min][ngModel]',
+    'u-datepicker[min][formControlName],u-datepicker[min][formControl],u-datepicker[min][formField],u-datepicker[min][ngModel],' +
+    'u-range-datepicker[min][formControlName],u-range-datepicker[min][formControl],u-range-datepicker[min][formField],u-range-datepicker[min][ngModel]',
   providers: [DATEPICKER_MIN_VALIDATOR],
   host: { '[attr.min]': 'min ?? null' },
   standalone: false,
 })
 export class UmDatepickerMinValidator implements Validator, OnChanges {
-  @Input() min: string | null = null;
+  @Input({ transform: toBound }) min: string | null = null;
 
   private _onChange?: () => void;
 
@@ -109,14 +114,14 @@ const DATEPICKER_MAX_VALIDATOR: Provider = {
  */
 @Directive({
   selector:
-    'u-datepicker[max][formControlName],u-datepicker[max][formControl],u-datepicker[max][ngModel],' +
-    'u-range-datepicker[max][formControlName],u-range-datepicker[max][formControl],u-range-datepicker[max][ngModel]',
+    'u-datepicker[max][formControlName],u-datepicker[max][formControl],u-datepicker[max][formField],u-datepicker[max][ngModel],' +
+    'u-range-datepicker[max][formControlName],u-range-datepicker[max][formControl],u-range-datepicker[max][formField],u-range-datepicker[max][ngModel]',
   providers: [DATEPICKER_MAX_VALIDATOR],
   host: { '[attr.max]': 'max ?? null' },
   standalone: false,
 })
 export class UmDatepickerMaxValidator implements Validator, OnChanges {
-  @Input() max: string | null = null;
+  @Input({ transform: toBound }) max: string | null = null;
 
   private _onChange?: () => void;
 

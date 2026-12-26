@@ -9,7 +9,7 @@ const SLIDER_VALUE_ACCESSOR: Provider = {
 };
 
 @Directive({
-  selector: 'u-slider[ngModel],u-slider[formControlName],u-slider[formControl]',
+  selector: 'u-slider[ngModel],u-slider[formControlName],u-slider[formControl],u-slider[formField]',
   providers: [SLIDER_VALUE_ACCESSOR],
   host: {
     '(input)': '_handleChange()',

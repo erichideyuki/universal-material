@@ -10,8 +10,8 @@ const DATEPICKER_VALUE_ACCESSOR: Provider = {
 
 @Directive({
   selector:
-    'u-datepicker[ngModel],u-datepicker[formControlName],u-datepicker[formControl],' +
-    'u-range-datepicker[ngModel],u-range-datepicker[formControlName],u-range-datepicker[formControl]',
+    'u-datepicker[ngModel],u-datepicker[formControlName],u-datepicker[formControl],u-datepicker[formField],' +
+    'u-range-datepicker[ngModel],u-range-datepicker[formControlName],u-range-datepicker[formControl],u-range-datepicker[formField]',
   providers: [DATEPICKER_VALUE_ACCESSOR],
   host: {
     '(input)': '_handleChange()',

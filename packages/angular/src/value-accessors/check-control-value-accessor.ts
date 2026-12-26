@@ -8,7 +8,7 @@ const CHECK_VALUE_ACCESSOR: Provider = {
 };
 
 @Directive({
-  selector: 'u-checkbox[ngModel],u-checkbox[formControlName],u-checkbox[formControl],u-switch[ngModel],u-switch[formControlName],u-switch[formControl],u-checkbox-list-item[ngModel],u-checkbox-list-item[formControlName],u-checkbox-list-item[formControl],u-switch-list-item[ngModel],u-switch-list-item[formControlName],u-switch-list-item[formControl]',
+  selector: 'u-checkbox[ngModel],u-checkbox[formControlName],u-checkbox[formControl],u-checkbox[formField],u-switch[ngModel],u-switch[formControlName],u-switch[formControl],u-switch[formField],u-checkbox-list-item[ngModel],u-checkbox-list-item[formControlName],u-checkbox-list-item[formControl],u-checkbox-list-item[formField],u-switch-list-item[ngModel],u-switch-list-item[formControlName],u-switch-list-item[formControl],u-switch-list-item[formField]',
   providers: [CHECK_VALUE_ACCESSOR],
   standalone: false,
 })

@@ -8,7 +8,7 @@ const SELECT_VALUE_ACCESSOR: Provider = {
 };
 
 @Directive({
-  selector: 'u-select[ngModel],u-select[formControlName],u-select[formControl]',
+  selector: 'u-select[ngModel],u-select[formControlName],u-select[formControl],u-select[formField]',
   providers: [SELECT_VALUE_ACCESSOR],
   standalone: false,
 })

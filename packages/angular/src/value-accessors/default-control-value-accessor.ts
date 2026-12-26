@@ -11,7 +11,7 @@ function hasOtherValueAccessor(ngControl: NgControl): boolean {
 @Directive({
   // NOTE: u-button-field is intentionally excluded — it exposes a `value` setter but dispatches no
   // input/change events, so DefaultValueAccessor cannot observe user changes (display-only control).
-  selector: 'u-text-field[ngModel],u-text-field[formControlName],u-text-field[formControl],u-text-area[ngModel],u-text-area[formControlName],u-text-area[formControl],u-search[ngModel],u-search[formControlName],u-search[formControl]',
+  selector: 'u-text-field[ngModel],u-text-field[formControlName],u-text-field[formControl],u-text-field[formField],u-text-area[ngModel],u-text-area[formControlName],u-text-area[formControl],u-text-area[formField],u-search[ngModel],u-search[formControlName],u-search[formControl],u-search[formField]',
   standalone: false,
 })
 export class UmDefaultControlValueAccessor extends DefaultValueAccessor {

@@ -8,7 +8,7 @@ const RADIO_VALUE_ACCESSOR: Provider = {
 };
 
 @Directive({
-  selector: 'u-radio[ngModel],u-radio[formControlName],u-radio[formControl],u-radio-list-item[ngModel],u-radio-list-item[formControlName],u-radio-list-item[formControl]',
+  selector: 'u-radio[ngModel],u-radio[formControlName],u-radio[formControl],u-radio[formField],u-radio-list-item[ngModel],u-radio-list-item[formControlName],u-radio-list-item[formControl],u-radio-list-item[formField]',
   providers: [RADIO_VALUE_ACCESSOR],
   standalone: false,
 })

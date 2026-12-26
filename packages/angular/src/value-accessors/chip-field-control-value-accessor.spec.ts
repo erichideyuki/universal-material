@@ -44,6 +44,20 @@ describe('UmChipFieldControlValueAccessor', () => {
     expect(host.control.value).toEqual(['gamma']);
   });
 
+  // u-chip-field changes its array in place, and signal forms only notice a new reference.
+  it('gives the control a new array on each change and leaves the previous one untouched', () => {
+    const initial = ['alpha'];
+    host.control.setValue(initial);
+
+    el.add('beta', true);
+    const afterFirst = host.control.value;
+    el.add('gamma', true);
+
+    expect(initial).toEqual(['alpha']);
+    expect(afterFirst).toEqual(['alpha', 'beta']);
+    expect(host.control.value).toEqual(['alpha', 'beta', 'gamma']);
+  });
+
   it('reflects the disabled state', async () => {
     host.control.disable();
     fixture.detectChanges();

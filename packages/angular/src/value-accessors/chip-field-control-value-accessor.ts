@@ -9,7 +9,7 @@ const CHIP_FIELD_VALUE_ACCESSOR: Provider = {
 };
 
 @Directive({
-  selector: 'u-chip-field[ngModel],u-chip-field[formControlName],u-chip-field[formControl]',
+  selector: 'u-chip-field[ngModel],u-chip-field[formControlName],u-chip-field[formControl],u-chip-field[formField]',
   providers: [CHIP_FIELD_VALUE_ACCESSOR],
   host: {
     '(change)': '_handleChange($any($event).target.value)',
@@ -29,8 +29,10 @@ export class UmChipFieldControlValueAccessor implements ControlValueAccessor {
 
   constructor() {}
 
+  // The element adds and removes chips in place, so it works on its own copy of the array, and the form gets another:
+  // signal forms only notice the change when the reference is new.
   writeValue(obj: any): void {
-    this._elementRef.nativeElement.value = obj ?? [];
+    this._elementRef.nativeElement.value = [...(obj ?? [])];
   }
 
   protected setProperty(key: string, value: any): void {
@@ -49,7 +51,7 @@ export class UmChipFieldControlValueAccessor implements ControlValueAccessor {
     this.setProperty('disabled', isDisabled);
   }
 
-  _handleChange(value: []) {
-    this.onChange(value);
+  _handleChange(value: any[] | null) {
+    this.onChange(value ? [...value] : value);
   }
 }

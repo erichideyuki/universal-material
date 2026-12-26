@@ -112,6 +112,23 @@ describe('UmDatepickerMinValidator / UmDatepickerMaxValidator', () => {
     expect(host.control.errors).toBeNull();
   });
 
+  // signal forms write the bound of the schema (minDate/maxDate) into the input of the same name.
+  it('takes the bounds as Date values', () => {
+    const { fixture, host, el } = setup();
+    host.min = new Date(2024, 0, 12) as any;
+    host.max = new Date(2024, 0, 14) as any;
+    fixture.detectChanges();
+
+    expect(el.getAttribute('min')).toBe('2024-01-12');
+    expect(el.getAttribute('max')).toBe('2024-01-14');
+
+    host.control.setValue('2024-01-11');
+    expect(host.control.errors).toEqual({ min: { min: '2024-01-12', actual: '2024-01-11' } });
+
+    host.control.setValue('2024-01-15');
+    expect(host.control.errors).toEqual({ max: { max: '2024-01-14', actual: '2024-01-15' } });
+  });
+
   it('removes the attributes when min/max are cleared', () => {
     const { fixture, host, el } = setup();
     host.min = null;

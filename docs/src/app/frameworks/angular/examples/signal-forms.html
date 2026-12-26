@@ -1,0 +1,33 @@
+// component.ts — signal forms (Angular 21.1+) bind each element with [formField]
+import { Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';
+import { form, FormField, required } from '@angular/forms/signals';
+
+import { UniversalMaterialModule } from '@universal-material/angular';
+import '@universal-material/web';
+
+@Component({
+  selector: 'app-signal-forms-example',
+  imports: [FormField, UniversalMaterialModule],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: `
+    <u-text-field
+      label="Name"
+      [formField]="form.name"
+      [invalid]="form.name().touched() && form.name().invalid()"
+    ></u-text-field>
+
+    <label><u-checkbox [formField]="form.agree"></u-checkbox> Agree to terms</label>
+
+    <u-select label="Country" [formField]="form.country">
+      <u-option value="br">Brazil</u-option>
+      <u-option value="ca">Canada</u-option>
+      <u-option value="us">United States</u-option>
+    </u-select>
+  `,
+})
+export class SignalFormsExampleComponent {
+  readonly model = signal({ name: '', agree: false, country: '' });
+  readonly form = form(this.model, path => {
+    required(path.name);
+  });
+}

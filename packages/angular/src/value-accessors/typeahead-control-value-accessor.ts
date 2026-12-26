@@ -9,7 +9,7 @@ const TYPEAHEAD_VALUE_ACCESSOR: Provider = {
 };
 
 @Directive({
-  selector: 'u-typeahead[ngModel],u-typeahead[formControlName],u-typeahead[formControl]',
+  selector: 'u-typeahead[ngModel],u-typeahead[formControlName],u-typeahead[formControl],u-typeahead[formField]',
   providers: [TYPEAHEAD_VALUE_ACCESSOR],
   host: {
     '(change)': '_handleChange($any($event).target.value)'
