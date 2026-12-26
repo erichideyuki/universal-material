@@ -1,11 +1,10 @@
 const customElementsSchemas = [
-  './custom-elements.json'
+  require('./custom-elements.json')
 ]
 
 const customElementsDefinitions = [];
 
-for (const customElementSchema of customElementsSchemas) {
-  const customElements = require(customElementSchema);
+for (const customElements of customElementsSchemas) {
   customElementsDefinitions.push(customElements);
 }
 
